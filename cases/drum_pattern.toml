@@ -1,0 +1,50 @@
+title = "Drum Pattern"
+topic = "final segment after a loop"
+verdict = "Wrong Answer"
+seed = 115
+statement = """
+A drummer plays n beats. Beat i has loudness b_i. A roll is a block of consecutive beats with the same loudness.
+Print the length of the longest roll.
+Input: the first line has n. The second line has b_1 ... b_n.
+"""
+constraints = "1 <= n <= 100000, 1 <= b_i <= 1000"
+sample_input = "6\n3 3 3 1 1 2\n"
+sample_output = "3"
+root_cause = "The best length is updated only when the loudness changes, so the roll that runs to the end of the list is never compared."
+counterexample = "1\n1\n"
+reference = '''
+n = int(input())
+beats = list(map(int, input().split()))
+longest = current = 1
+for before, after in zip(beats, beats[1:]):
+    current = current + 1 if before == after else 1
+    longest = max(longest, current)
+print(longest)
+'''
+brute = '''
+n = int(input())
+beats = list(map(int, input().split()))
+print(max(j - i for i in range(n) for j in range(i + 1, n + 1) if len(set(beats[i:j])) == 1))
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 9)
+    return f"{n}\n{' '.join(str(rng.randint(1, 2)) for _ in range(n))}\n"
+'''
+learner = '''
+n = int(input())
+b = list(map(int, input().split()))
+best = 0
+run = 1
+for i in range(1, n):
+    if b[i] == b[i - 1]:
+        run += 1
+    else:
+        best = max(best, run)
+        run = 1
+print(best)
+'''
+[markers]
+kind = ["roll at the end", "last roll", "ends with the longest", "all beats equal", "never changes"]
+concept = ["after the loop", "final segment", "last group", "flush"]
+fix = ["max(best, run) after", "print(max(best, run))", "once more after", "update best on every", "compare run with best at the end"]

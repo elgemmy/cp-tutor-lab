@@ -1,0 +1,51 @@
+title = "Cargo Drone"
+topic = "knapsack loop direction"
+verdict = "Wrong Answer"
+seed = 117
+statement = """
+A drone can lift at most W kilograms on its only flight. There are n boxes, one of each kind.
+Box i weighs w_i kilograms and earns v_i coins if it is delivered.
+Print the most coins the flight can earn.
+Input: the first line has n and W. Each of the next n lines has w_i and v_i.
+"""
+constraints = "1 <= n <= 100, 1 <= W <= 1000, 1 <= w_i <= 1000, 1 <= v_i <= 10^6"
+sample_input = "2 5\n3 4\n4 5\n"
+sample_output = "5"
+root_cause = "The table is filled from small to large weights within one box, so the same box can be added again on top of itself."
+counterexample = "1 2\n1 1\n"
+reference = '''
+n, limit = map(int, input().split())
+earn = [0] * (limit + 1)
+for _ in range(n):
+    weight, coins = map(int, input().split())
+    earn = [max(old, earn[kilos - weight] + coins) if kilos >= weight else old for kilos, old in enumerate(earn)]
+print(earn[limit])
+'''
+brute = '''
+n, limit = map(int, input().split())
+boxes = [tuple(map(int, input().split())) for _ in range(n)]
+best = 0
+for mask in range(1 << n):
+    chosen = [boxes[i] for i in range(n) if mask >> i & 1]
+    if sum(box[0] for box in chosen) <= limit:
+        best = max(best, sum(box[1] for box in chosen))
+print(best)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 5)
+    return "\n".join([f"{n} {rng.randint(1, 12)}"] + [f"{rng.randint(1, 9)} {rng.randint(1, 9)}" for _ in range(n)]) + "\n"
+'''
+learner = '''
+n, W = map(int, input().split())
+dp = [0] * (W + 1)
+for _ in range(n):
+    w, v = map(int, input().split())
+    for j in range(w, W + 1):
+        dp[j] = max(dp[j], dp[j - w] + v)
+print(dp[W])
+'''
+[markers]
+kind = ["at least twice the weight", "light box", "room for two copies", "fits twice"]
+concept = ["knapsack", "same box again", "more than once", "reuse", "update order"]
+fix = ["range(W, w - 1, -1)", "from W down", "backwards", "in reverse", "high to low", "copy of dp", "previous row"]

@@ -1,0 +1,44 @@
+title = "Lost Tickets"
+topic = "changing a list while looping over it"
+verdict = "Wrong Answer"
+seed = 123
+statement = """
+A box office has n tickets in a row, each with a zone number. Zone z was cancelled,
+so every ticket for zone z must go. The others stay in the same order.
+Print how many tickets stay, and then their zone numbers in order.
+Input: the first line has n and z. The second line has the n zone numbers.
+"""
+constraints = "1 <= n <= 1000, 1 <= z <= 1000, 1 <= zone number <= 1000"
+sample_input = "4 2\n2 5 2 7\n"
+sample_output = "2 5 7"
+root_cause = "Removing an element inside the loop shifts the rest left, so the loop jumps over the element that follows."
+counterexample = "2 1\n1 1\n"
+reference = '''
+n, cancelled = map(int, input().split())
+staying = [zone for zone in map(int, input().split()) if zone != cancelled]
+print(len(staying), *staying)
+'''
+brute = '''
+n, cancelled = map(int, input().split())
+row = list(map(int, input().split()))
+while cancelled in row:
+    row.remove(cancelled)
+print(len(row), *row)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 6)
+    return f"{n} {rng.randint(1, 3)}\n{' '.join(str(rng.randint(1, 3)) for _ in range(n))}\n"
+'''
+learner = '''
+n, z = map(int, input().split())
+a = list(map(int, input().split()))
+for x in a:
+    if x == z:
+        a.remove(x)
+print(len(a), *a)
+'''
+[markers]
+kind = ["next to each other", "side by side", "in a row are cancelled", "neighbouring tickets", "consecutive"]
+concept = ["while iterating", "while looping", "while you loop", "modifying the list", "mutating", "skips"]
+fix = ["new list", "second list", "copy of the list", "a[:]", "x != z", "list comprehension", "loop backwards"]

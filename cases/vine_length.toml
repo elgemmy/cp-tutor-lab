@@ -1,0 +1,70 @@
+title = "Vine Length"
+topic = "longest path in a tree"
+verdict = "Wrong Answer"
+seed = 124
+statement = """
+A vine has n knots joined by n - 1 stems, so that there is exactly one way to walk between any two knots.
+Print the largest number of stems on a walk between two knots that uses no stem twice.
+Input: the first line has n. Each of the next n - 1 lines has two knots joined by a stem.
+"""
+constraints = "2 <= n <= 300, the knots are numbered from 1 to n, the stems connect all knots"
+sample_input = "4\n1 2\n1 3\n3 4\n"
+sample_output = "3"
+root_cause = "Only walks that pass through knot 1 are measured, although the longest one may avoid it."
+counterexample = "6\n1 2\n2 3\n2 4\n3 5\n4 6\n"
+reference = '''
+n = int(input())
+stems = [[] for _ in range(n + 1)]
+for _ in range(n - 1):
+    a, b = map(int, input().split())
+    stems[a].append(b)
+    stems[b].append(a)
+def farthest(start):
+    walks = [(0, start, 0)]
+    for length, knot, origin in walks:
+        walks += [(length + 1, other, knot) for other in stems[knot] if other != origin]
+    return max(walks)
+print(farthest(farthest(1)[1])[0])
+'''
+brute = '''
+n = int(input())
+far = 10**9
+gap = [[0 if i == j else far for j in range(n + 1)] for i in range(n + 1)]
+for _ in range(n - 1):
+    a, b = map(int, input().split())
+    gap[a][b] = gap[b][a] = 1
+for k in range(1, n + 1):
+    for i in range(1, n + 1):
+        for j in range(1, n + 1):
+            gap[i][j] = min(gap[i][j], gap[i][k] + gap[k][j])
+print(max(gap[i][j] for i in range(1, n + 1) for j in range(1, n + 1)))
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(2, 9)
+    return "\n".join([str(n)] + [f"{rng.randint(max(1, i - 3), i - 1)} {i}" for i in range(2, n + 1)]) + "\n"
+'''
+learner = '''
+import sys
+sys.setrecursionlimit(5000)
+n = int(input())
+g = [[] for _ in range(n + 1)]
+for _ in range(n - 1):
+    a, b = map(int, input().split())
+    g[a].append(b)
+    g[b].append(a)
+
+def depth(u, p):
+    best = 0
+    for v in g[u]:
+        if v != p:
+            best = max(best, 1 + depth(v, u))
+    return best
+
+arms = sorted((1 + depth(v, 1) for v in g[1]), reverse=True)
+print(sum(arms[:2]))
+'''
+[markers]
+kind = ["avoids knot 1", "far from knot 1", "misses knot 1", "does not pass through", "branches away from"]
+concept = ["diameter", "arbitrary root", "choice of root", "root"]
+fix = ["two deepest", "every knot", "each knot", "farthest knot", "furthest knot", "two searches", "search twice"]

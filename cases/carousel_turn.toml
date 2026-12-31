@@ -1,0 +1,42 @@
+title = "Carousel Turn"
+topic = "reading constraints"
+verdict = "Wrong Answer"
+seed = 112
+statement = """
+A carousel has n horses in a circle, listed from the gate onwards. One click of the motor
+moves the horse at the gate to the back of the list, and everyone else one place forward.
+Print the list after k clicks.
+Input: the first line has n and k. The second line has the n horse numbers.
+"""
+constraints = "1 <= n <= 100000, 0 <= k <= 10^18, 1 <= horse number <= 10^9"
+sample_input = "4 1\n5 6 7 8\n"
+sample_output = "6 7 8 5"
+root_cause = "The learner slices at k as if k were never above n, although the limits allow many full turns."
+counterexample = "2 3\n1 2\n"
+reference = '''
+n, k = map(int, input().split())
+horses = list(map(int, input().split()))
+print(*(horses[(place + k) % n] for place in range(n)))
+'''
+brute = '''
+n, k = map(int, input().split())
+horses = list(map(int, input().split()))
+for _ in range(k):
+    horses.append(horses.pop(0))
+print(*horses)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 6)
+    return f"{n} {rng.randint(0, 14)}\n{' '.join(str(rng.randint(1, 9)) for _ in range(n))}\n"
+'''
+learner = '''
+n, k = map(int, input().split())
+h = list(map(int, input().split()))
+h = h[k:] + h[:k]
+print(*h)
+'''
+[markers]
+kind = ["k is larger than n", "more clicks than horses", "k greater than n", "k exceeds n", "k > n"]
+concept = ["full turn", "full turns", "wrap around", "periodic", "remainder"]
+fix = ["k % n", "k %= n", "k mod n", "k modulo n", "remainder of k", "divide k by n"]

@@ -1,0 +1,47 @@
+title = "Seat Map"
+topic = "shared references in a grid"
+verdict = "Wrong Answer"
+seed = 119
+statement = """
+A theatre has r rows with c seats each. An usher receives q bookings, each naming a row and a seat.
+The same seat may be booked more than once, which has no extra effect.
+Print how many seats are booked at the end.
+Input: the first line has r, c and q. Each of the next q lines has a row number and a seat number.
+"""
+constraints = "1 <= r, c <= 500, 1 <= q <= 1000, 1 <= row <= r, 1 <= seat <= c"
+sample_input = "1 4 3\n1 2\n1 4\n1 2\n"
+sample_output = "2"
+root_cause = "Multiplying the outer list repeats one row object, so a booking in one row appears in every row."
+counterexample = "2 1 1\n1 1\n"
+reference = '''
+rows, seats, q = map(int, input().split())
+booked = set()
+for _ in range(q):
+    booked.add(tuple(map(int, input().split())))
+print(len(booked))
+'''
+brute = '''
+rows, seats, q = map(int, input().split())
+bookings = [input().split() for _ in range(q)]
+print(sum([str(row), str(seat)] in bookings for row in range(1, rows + 1) for seat in range(1, seats + 1)))
+'''
+generator = '''
+def make(rng):
+    r, c, q = rng.randint(1, 3), rng.randint(1, 4), rng.randint(1, 8)
+    return "\n".join([f"{r} {c} {q}"] + [f"{rng.randint(1, r)} {rng.randint(1, c)}" for _ in range(q)]) + "\n"
+'''
+learner = '''
+r, c, q = map(int, input().split())
+grid = [[0] * c] * r
+for _ in range(q):
+    x, y = map(int, input().split())
+    grid[x - 1][y - 1] = 1
+total = 0
+for row in grid:
+    total += sum(row)
+print(total)
+'''
+[markers]
+kind = ["two rows", "several rows", "more than one row", "at least two rows"]
+concept = ["same list", "same object", "alias", "aliasing", "reference", "references", "shared"]
+fix = ["for _ in range(r)]", "list comprehension", "separate list", "new list for each", "independent list", "use a set"]

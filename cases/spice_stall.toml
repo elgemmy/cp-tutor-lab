@@ -1,0 +1,47 @@
+title = "Spice Stall"
+topic = "state kept between test cases"
+verdict = "Wrong Answer"
+seed = 125
+statement = """
+A stall is open for t days. On each day it sells n bags, and every bag has a spice number.
+For each day on its own, print how many different spice numbers were sold on that day.
+Input: the first line has t. Then each day has two lines: first n, then the n spice numbers.
+"""
+constraints = "1 <= t <= 100, 1 <= n <= 1000 on each day, 1 <= spice number <= 10^9"
+sample_input = "2\n2\n4 7\n4\n9 4 7 4\n"
+sample_output = "2 3"
+root_cause = "The set is created once for the whole input, so spices from earlier days are still in it."
+counterexample = "2\n1\n1\n1\n2\n"
+reference = '''
+for _ in range(int(input())):
+    input()
+    print(len(set(input().split())))
+'''
+brute = '''
+for _ in range(int(input())):
+    n = int(input())
+    bags = list(map(int, input().split()))
+    print(sum(bags[i] not in bags[:i] for i in range(n)))
+'''
+generator = '''
+def make(rng):
+    days = rng.randint(1, 4)
+    lines = [str(days)]
+    for _ in range(days):
+        n = rng.randint(1, 5)
+        lines += [str(n), " ".join(str(rng.randint(1, 5)) for _ in range(n))]
+    return "\n".join(lines) + "\n"
+'''
+learner = '''
+t = int(input())
+kinds = set()
+for _ in range(t):
+    n = int(input())
+    for x in input().split():
+        kinds.add(int(x))
+    print(len(kinds))
+'''
+[markers]
+kind = ["second day", "later day", "more than one day", "several days", "two days"]
+concept = ["left over", "leftover", "carried over", "carries over", "shared state", "reset"]
+fix = ["inside the loop", "new set", "fresh set", "empty the set", "clear the set", ".clear()", "for each day create"]

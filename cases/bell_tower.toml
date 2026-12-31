@@ -1,0 +1,50 @@
+title = "Bell Tower"
+topic = "number theory identity"
+verdict = "Wrong Answer"
+seed = 121
+statement = """
+A tower has n bells. Bell i rings at every multiple of t_i seconds. All of them ring together at second 0.
+Print the next second at which all bells ring together.
+Input: the first line has n. The second line has t_1 ... t_n.
+"""
+constraints = "2 <= n <= 20, 1 <= t_i <= 1000"
+sample_input = "2\n4 6\n"
+sample_output = "12"
+root_cause = "Dividing the full product by the common divisor of all numbers is correct for two bells but not for three or more."
+counterexample = "3\n1 2 2\n"
+reference = '''
+from math import gcd
+n = int(input())
+together = 1
+for period in map(int, input().split()):
+    together = together // gcd(together, period) * period
+print(together)
+'''
+brute = '''
+n = int(input())
+periods = list(map(int, input().split()))
+second = 1
+while any(second % period for period in periods):
+    second += 1
+print(second)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(2, 4)
+    return f"{n}\n{' '.join(str(rng.randint(1, 12)) for _ in range(n))}\n"
+'''
+learner = '''
+from math import gcd
+n = int(input())
+t = list(map(int, input().split()))
+prod = 1
+g = 0
+for x in t:
+    prod *= x
+    g = gcd(g, x)
+print(prod // g)
+'''
+[markers]
+kind = ["three bells", "three or more", "more than two bells", "at least three"]
+concept = ["least common multiple", "lcm", "pairwise", "common factor of only some"]
+fix = ["one bell at a time", "fold", "running lcm", "combine two at a time", "gcd(ans", "math.lcm", "pair by pair"]

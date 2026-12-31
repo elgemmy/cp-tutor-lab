@@ -1,0 +1,76 @@
+title = "Parcel Stack"
+topic = "stack order"
+verdict = "Wrong Answer"
+seed = 114
+statement = """
+A courier logs n events. A positive number t means "a parcel of type t was put on top of the pile".
+A negative number -t means "a parcel of type t was taken from the top of the pile".
+The pile is empty at first. The log is honest if every taken parcel really was on top at that moment
+and the pile is empty at the end. Print YES if the log is honest and NO if it is not.
+Input: the first line has n. The second line has the n events.
+"""
+constraints = "1 <= n <= 100000, each event is a non-zero integer between -10^9 and 10^9"
+sample_input = "4\n1 2 -2 -1\n"
+sample_output = "YES"
+root_cause = "Counting how many parcels of each type are present ignores which one is on top."
+counterexample = "4\n1 2 -1 -2\n"
+reference = '''
+n = int(input())
+pile = []
+honest = True
+for event in map(int, input().split()):
+    if event > 0:
+        pile.append(event)
+    elif not pile or pile.pop() != -event:
+        honest = False
+        break
+print("YES" if honest and not pile else "NO")
+'''
+brute = '''
+n = int(input())
+log = list(map(int, input().split()))
+changed = True
+while changed:
+    changed = False
+    for i in range(len(log) - 1):
+        if log[i] > 0 and log[i + 1] == -log[i]:
+            log = log[:i] + log[i + 2:]
+            changed = True
+            break
+print("NO" if log else "YES")
+'''
+generator = '''
+def make(rng):
+    log, pile = [], []
+    for _ in range(rng.randint(1, 5)):
+        if pile and rng.random() < 0.5:
+            log.append(-pile.pop())
+        else:
+            pile.append(rng.randint(1, 3))
+            log.append(pile[-1])
+    log += [-parcel for parcel in (reversed(pile) if rng.random() < 0.5 else pile)]
+    if rng.random() < 0.2:
+        rng.shuffle(log)
+    return f"{len(log)}\n{' '.join(map(str, log))}\n"
+'''
+learner = '''
+n = int(input())
+a = list(map(int, input().split()))
+cnt = {}
+ok = True
+for x in a:
+    if x > 0:
+        cnt[x] = cnt.get(x, 0) + 1
+    else:
+        cnt[-x] = cnt.get(-x, 0) - 1
+        if cnt[-x] < 0:
+            ok = False
+for v in cnt.values():
+    if v != 0:
+        ok = False
+print("YES" if ok else "NO")
+'''
+[markers]
+kind = ["crossed", "interleaved", "wrong order", "two types", "two different types"]
+concept = ["last in first out", "last in, first out", "lifo", "nesting", "nested"]
+fix = ["use a stack", "keep a stack", "keep a list", ".pop()", "compare with the last", "push every", "most recent parcel"]

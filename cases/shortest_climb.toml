@@ -1,0 +1,62 @@
+title = "Shortest Climb"
+topic = "two pointers"
+verdict = "Wrong Answer"
+seed = 101
+statement = """
+A mountain path is split into n stretches. Stretch i climbs a_i metres.
+Mira wants a training section made of consecutive stretches that climbs at least T metres in total.
+Print the smallest number of stretches such a section can have, or 0 if no section is steep enough.
+Input: the first line has n and T. The second line has a_1 ... a_n.
+"""
+constraints = "1 <= n <= 100000, 1 <= T <= 10^9, 1 <= a_i <= 10000"
+sample_input = "4 5\n2 3 1 2\n"
+sample_output = "2"
+root_cause = "After reaching the target the learner drops only one stretch from the left, so a section that could be shortened several times is measured too long."
+counterexample = "2 2\n1 2\n"
+reference = '''
+n, goal = map(int, input().split())
+climbs = list(map(int, input().split()))
+best = n + 1
+start = height = 0
+for end, metres in enumerate(climbs):
+    height += metres
+    while height >= goal:
+        best = min(best, end - start + 1)
+        height -= climbs[start]
+        start += 1
+print(best if best <= n else 0)
+'''
+brute = '''
+n, goal = map(int, input().split())
+climbs = list(map(int, input().split()))
+for length in range(1, n + 1):
+    if any(sum(climbs[i:i + length]) >= goal for i in range(n - length + 1)):
+        print(length)
+        break
+else:
+    print(0)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 8)
+    values = [rng.choice([1, 1, 2, 3, 9]) for _ in range(n)]
+    return f"{n} {rng.randint(1, 16)}\n{' '.join(map(str, values))}\n"
+'''
+learner = '''
+n, T = map(int, input().split())
+a = list(map(int, input().split()))
+left = 0
+total = 0
+best = n + 1
+for right in range(n):
+    total += a[right]
+    if total >= T:
+        best = min(best, right - left + 1)
+        total -= a[left]
+        left += 1
+print(best if best <= n else 0)
+'''
+[markers]
+kind = ["large value", "big value", "much larger", "small values followed by", "tall stretch"]
+concept = ["two pointers", "sliding window", "shrink"]
+fix = ["while total >= t", "while instead of if", "if to a while", "if with a while", "keep removing", "keep shrinking", "remove repeatedly"]

@@ -1,0 +1,55 @@
+title = "No Neighbours"
+topic = "DP state and initialisation"
+verdict = "Wrong Answer"
+seed = 105
+statement = """
+A festival street has n plots in a row. Plot i brings a profit of p_i coins, which may be below zero.
+The council must open at least one stall, and two stalls may not stand on adjacent plots.
+Print the largest total profit it can get.
+Input: the first line has n. The second line has p_1 ... p_n.
+"""
+constraints = "1 <= n <= 100000, -10000 <= p_i <= 10000"
+sample_input = "4\n3 5 4 -1\n"
+sample_output = "7"
+root_cause = "Both running totals start at 0, which silently allows opening no stall at all."
+counterexample = "1\n-1\n"
+reference = '''
+n = int(input())
+profits = list(map(int, input().split()))
+minus = -10**18
+opened, skipped = minus, minus
+for index, profit in enumerate(profits):
+    opened, skipped = profit + max(0, skipped), max(opened, skipped)
+print(max(opened, skipped))
+'''
+brute = '''
+n = int(input())
+profits = list(map(int, input().split()))
+totals = []
+for mask in range(1, 1 << n):
+    if mask & (mask << 1) == 0:
+        totals.append(sum(profits[i] for i in range(n) if mask >> i & 1))
+print(max(totals))
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 8)
+    high = rng.choice([-1, 2, 9])
+    return f"{n}\n{' '.join(str(rng.randint(-9, high)) for _ in range(n))}\n"
+'''
+learner = '''
+n = int(input())
+p = list(map(int, input().split()))
+take = 0
+skip = 0
+for x in p:
+    new_take = skip + x
+    new_skip = max(skip, take)
+    take = new_take
+    skip = new_skip
+print(max(take, skip))
+'''
+[markers]
+kind = ["all negative", "every plot loses", "only losses", "every profit is negative", "no plot is profitable"]
+concept = ["base case", "initial state", "initial values", "initialisation", "initialization", "empty selection"]
+fix = ["negative infinity", "minus infinity", "float('-inf')", "-10**18", "max(p)", "start take at"]

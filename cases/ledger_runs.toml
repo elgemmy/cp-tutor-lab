@@ -1,0 +1,52 @@
+title = "Ledger Runs"
+topic = "prefix sums"
+verdict = "Wrong Answer"
+seed = 102
+statement = """
+A shop writes one signed amount in its ledger every day: income above zero, a loss below it.
+An auditor asks how many blocks of one or more consecutive days add up to exactly K.
+Two blocks are different if they start or end on different days.
+Input: the first line has n and K. The second line has the n amounts.
+"""
+constraints = "1 <= n <= 100000, -10^9 <= K <= 10^9, each amount is between -10000 and 10000"
+sample_input = "4 5\n1 2 3 1\n"
+sample_output = "1"
+root_cause = "The table of earlier running totals does not contain the total 0 for the empty start, so blocks that begin on day 1 are never counted."
+counterexample = "1 0\n0\n"
+reference = '''
+from collections import Counter
+n, target = map(int, input().split())
+earlier = Counter({0: 1})
+running = answer = 0
+for amount in map(int, input().split()):
+    running += amount
+    answer += earlier[running - target]
+    earlier[running] += 1
+print(answer)
+'''
+brute = '''
+n, target = map(int, input().split())
+days = list(map(int, input().split()))
+print(sum(sum(days[i:j]) == target for i in range(n) for j in range(i + 1, n + 1)))
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 8)
+    return f"{n} {rng.randint(-4, 4)}\n{' '.join(str(rng.randint(-3, 3)) for _ in range(n))}\n"
+'''
+learner = '''
+n, K = map(int, input().split())
+a = list(map(int, input().split()))
+seen = {}
+s = 0
+ans = 0
+for x in a:
+    s += x
+    ans += seen.get(s - K, 0)
+    seen[s] = seen.get(s, 0) + 1
+print(ans)
+'''
+[markers]
+kind = ["first day", "day 1", "starts at the beginning", "begin at the start", "from the very start"]
+concept = ["prefix sum", "prefix sums", "empty prefix"]
+fix = ["seen = {0: 1}", "seen[0] = 1", "{0: 1}", "zero has been seen once", "add 0 to seen", "initialise seen with", "initialize seen with"]

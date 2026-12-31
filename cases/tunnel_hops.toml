@@ -1,0 +1,77 @@
+title = "Tunnel Hops"
+topic = "graph BFS and visited marks"
+verdict = "Wrong Answer"
+seed = 106
+statement = """
+A mine has n rooms joined by m two-way tunnels. A cart starts in room 1 and must reach room n.
+Print the fewest tunnels it has to use, or -1 if it cannot get there.
+Input: the first line has n and m. Each of the next m lines has two rooms u and v joined by a tunnel.
+"""
+constraints = "2 <= n <= 100000, 0 <= m <= 100000, 1 <= u, v <= n, u != v, no two tunnels join the same pair of rooms"
+sample_input = "4 3\n1 2\n2 3\n3 4\n"
+sample_output = "3"
+root_cause = "Rooms are marked only when they leave the queue, so a room already waiting there can have its distance overwritten by a larger one."
+counterexample = "3 3\n1 2\n1 3\n2 3\n"
+reference = '''
+from collections import deque
+n, m = map(int, input().split())
+joined = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v = map(int, input().split())
+    joined[u].append(v)
+    joined[v].append(u)
+hops = [-1] * (n + 1)
+hops[1] = 0
+waiting = deque([1])
+while waiting:
+    room = waiting.popleft()
+    for other in joined[room]:
+        if hops[other] == -1:
+            hops[other] = hops[room] + 1
+            waiting.append(other)
+print(hops[n])
+'''
+brute = '''
+n, m = map(int, input().split())
+tunnels = [tuple(map(int, input().split())) for _ in range(m)]
+hops = [0 if room == 1 else 10**9 for room in range(n + 1)]
+for _ in range(n):
+    for u, v in tunnels:
+        hops[v] = min(hops[v], hops[u] + 1)
+        hops[u] = min(hops[u], hops[v] + 1)
+print(hops[n] if hops[n] < 10**9 else -1)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(2, 7)
+    pairs = [(u, v) for u in range(1, n + 1) for v in range(u + 1, n + 1)]
+    chosen = rng.sample(pairs, rng.randint(0, len(pairs)))
+    return "\n".join([f"{n} {len(chosen)}"] + [f"{u} {v}" for u, v in chosen]) + "\n"
+'''
+learner = '''
+from collections import deque
+n, m = map(int, input().split())
+g = [[] for _ in range(n + 1)]
+for _ in range(m):
+    u, v = map(int, input().split())
+    g[u].append(v)
+    g[v].append(u)
+dist = [-1] * (n + 1)
+done = [False] * (n + 1)
+dist[1] = 0
+q = deque([1])
+while q:
+    u = q.popleft()
+    if done[u]:
+        continue
+    done[u] = True
+    for v in g[u]:
+        if not done[v]:
+            dist[v] = dist[u] + 1
+            q.append(v)
+print(dist[n])
+'''
+[markers]
+kind = ["triangle", "cycle", "same distance", "same level", "more than one route"]
+concept = ["breadth-first", "bfs", "visited", "enqueue", "overwritten", "overwrite"]
+fix = ["if dist[v] == -1", "dist[v] == -1", "when it is pushed", "when you push", "when it enters the queue", "before appending", "mark it as soon as"]

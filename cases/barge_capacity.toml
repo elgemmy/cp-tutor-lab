@@ -1,0 +1,76 @@
+title = "Barge Capacity"
+topic = "binary search bounds"
+verdict = "Wrong Answer"
+seed = 103
+statement = """
+A barge carries n crates across a lake in the given order. It makes one trip per day.
+Each day it loads the next crates in line, one or more, as long as their total weight is not above its capacity.
+Crates cannot be cut or reordered. Find the smallest whole-number capacity that moves everything within D days.
+Input: the first line has n and D. The second line has the crate weights.
+"""
+constraints = "1 <= n <= 1000, 1 <= D <= 1000, 1 <= weight <= 10^6"
+sample_input = "4 2\n3 1 2 4\n"
+sample_output = "6"
+root_cause = "The search starts from capacity 1 and the day counter never rejects a capacity below the heaviest crate, so an impossible capacity can be accepted."
+counterexample = "1 2\n2\n"
+reference = '''
+n, days = map(int, input().split())
+crates = list(map(int, input().split()))
+low, high = max(crates), sum(crates)
+while low < high:
+    middle = (low + high) // 2
+    trips, load = 1, 0
+    for crate in crates:
+        if load + crate > middle:
+            trips, load = trips + 1, 0
+        load += crate
+    if trips <= days:
+        high = middle
+    else:
+        low = middle + 1
+print(low)
+'''
+brute = '''
+n, days = map(int, input().split())
+crates = list(map(int, input().split()))
+def cheapest(first, left):
+    if first == n:
+        return 0
+    if left == 0:
+        return 10**18
+    return min(max(sum(crates[first:cut]), cheapest(cut, left - 1)) for cut in range(first + 1, n + 1))
+print(cheapest(0, min(days, n)))
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 7)
+    return f"{n} {rng.randint(1, 8)}\n{' '.join(str(rng.randint(1, 9)) for _ in range(n))}\n"
+'''
+learner = '''
+n, D = map(int, input().split())
+w = list(map(int, input().split()))
+
+def days_needed(cap):
+    days = 1
+    load = 0
+    for x in w:
+        if load + x > cap:
+            days += 1
+            load = 0
+        load += x
+    return days
+
+lo = 1
+hi = sum(w)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if days_needed(mid) <= D:
+        hi = mid
+    else:
+        lo = mid + 1
+print(lo)
+'''
+[markers]
+kind = ["many days", "plenty of days", "more days than", "days to spare", "single heavy crate"]
+concept = ["lower bound", "search range", "search bounds", "binary search", "feasibility"]
+fix = ["max(w)", "lo = max", "heaviest crate", "largest crate", "maximum weight"]

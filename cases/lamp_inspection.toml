@@ -1,0 +1,38 @@
+title = "Lamp Inspection"
+topic = "off by one"
+verdict = "Wrong Answer"
+seed = 109
+statement = """
+Lamps stand along a canal at metre K, 2K, 3K and so on, without end.
+An inspector walks from metre L to metre R and checks every lamp on the way, both ends included.
+Print how many lamps she checks.
+Input: one line with L, R and K.
+"""
+constraints = "1 <= L <= R <= 10^18, 1 <= K <= 10^18"
+sample_input = "3 10 4\n"
+sample_output = "2"
+root_cause = "Subtracting the lamps up to L also removes a lamp standing exactly at L."
+counterexample = "1 1 1\n"
+reference = '''
+left, right, gap = map(int, input().split())
+first = (left + gap - 1) // gap
+last = right // gap
+print(last - first + 1)
+'''
+brute = '''
+left, right, gap = map(int, input().split())
+print(sum(metre % gap == 0 for metre in range(left, right + 1)))
+'''
+generator = '''
+def make(rng):
+    left = rng.randint(1, 40)
+    return f"{left} {rng.randint(left, 60)} {rng.randint(1, 12)}\n"
+'''
+learner = '''
+L, R, K = map(int, input().split())
+print(R // K - L // K)
+'''
+[markers]
+kind = ["lamp exactly at", "l is a multiple", "multiple of k", "starts at a lamp", "starts on a lamp"]
+concept = ["off by one", "off-by-one", "inclusive", "boundary"]
+fix = ["l - 1", "(l - 1) // k", "one less than l", "metre before l", "add one when"]

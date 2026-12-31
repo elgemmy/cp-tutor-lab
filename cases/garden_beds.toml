@@ -1,0 +1,44 @@
+title = "Garden Beds"
+topic = "complexity"
+verdict = "Time Limit Exceeded"
+seed = 108
+step_limit = 1000000
+statement = """
+A gardener has n square tiles of one unit each. She wants to lay a rectangular bed of a rows and b columns,
+with a and b at least 1, using at most n tiles. A bed of 2 by 3 differs from one of 3 by 2.
+Print the number of different pairs (a, b) she can choose.
+Input: one line with n.
+"""
+constraints = "1 <= n <= 10^9. The judge stops a program after 1000000 executed lines of code, counting each pass of a loop again"
+sample_input = "4\n"
+sample_output = "8"
+root_cause = "The loop runs once for every row count up to n, which is far too many steps when n is close to its limit."
+counterexample = "1000000000\n"
+reference = '''
+from math import isqrt
+n = int(input())
+side = isqrt(n)
+beds = 0
+for short in range(1, side + 1):
+    beds += n // short
+print(2 * beds - side * side)
+'''
+brute = '''
+n = int(input())
+print(sum(a * b <= n for a in range(1, n + 1) for b in range(1, n + 1)))
+'''
+generator = '''
+def make(rng):
+    return f"{rng.randint(1, 120)}\n"
+'''
+learner = '''
+n = int(input())
+count = 0
+for a in range(1, n + 1):
+    count += n // a
+print(count)
+'''
+[markers]
+kind = ["large n", "n is large", "n is huge", "very large", "maximum n"]
+concept = ["time complexity", "symmetry", "symmetric", "linear in n"]
+fix = ["square root", "sqrt", "isqrt", "side * side", "swap a and b", "double the count", "same quotient"]

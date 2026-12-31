@@ -1,0 +1,69 @@
+title = "Guild Merges"
+topic = "disjoint sets"
+verdict = "Wrong Answer"
+seed = 107
+statement = """
+There are n one-person guilds. Then m treaties are signed, each between two people x and y.
+A treaty joins the whole guild of x with the whole guild of y. If they already share a guild, nothing changes.
+Print how many guilds are left at the end.
+Input: the first line has n and m. Each of the next m lines has x and y.
+"""
+constraints = "2 <= n <= 1000, 0 <= m <= 1000, 1 <= x, y <= n, x != y"
+sample_input = "4 2\n1 2\n3 4\n"
+sample_output = "2"
+root_cause = "The merge redirects person x instead of the representative of x, which tears x away from the guild already joined."
+counterexample = "3 2\n1 2\n1 3\n"
+reference = '''
+n, m = map(int, input().split())
+boss = list(range(n + 1))
+def leader(person):
+    while boss[person] != person:
+        boss[person] = boss[boss[person]]
+        person = boss[person]
+    return person
+guilds = n
+for _ in range(m):
+    first, second = map(leader, map(int, input().split()))
+    if first != second:
+        boss[first] = second
+        guilds -= 1
+print(guilds)
+'''
+brute = '''
+n, m = map(int, input().split())
+label = list(range(n + 1))
+for _ in range(m):
+    x, y = map(int, input().split())
+    old, new = label[x], label[y]
+    label = [new if value == old else value for value in label]
+print(len(set(label[1:])))
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(2, 7)
+    m = rng.randint(0, 7)
+    return "\n".join([f"{n} {m}"] + ["{} {}".format(*rng.sample(range(1, n + 1), 2)) for _ in range(m)]) + "\n"
+'''
+learner = '''
+n, m = map(int, input().split())
+parent = list(range(n + 1))
+
+def find(x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+for _ in range(m):
+    x, y = map(int, input().split())
+    parent[x] = find(y)
+
+groups = 0
+for i in range(1, n + 1):
+    if parent[i] == i:
+        groups += 1
+print(groups)
+'''
+[markers]
+kind = ["more than one treaty", "several treaties", "second treaty", "signs twice", "appears twice", "appears in two"]
+concept = ["union-find", "union find", "disjoint set", "representative", "root"]
+fix = ["parent[find(x)]", "find on both", "find of both", "both roots", "root of x"]

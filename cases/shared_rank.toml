@@ -1,0 +1,45 @@
+title = "Shared Rank"
+topic = "tie handling"
+verdict = "Wrong Answer"
+seed = 110
+statement = """
+In a cooking contest, a cook's rank is 1 plus the number of cooks with a strictly higher score.
+Given all the scores, print the rank of cook number q. Cooks are numbered from 1 in input order.
+Input: the first line has n and q. The second line has the n scores.
+"""
+constraints = "1 <= n <= 100000, 1 <= q <= n, 0 <= score <= 10^9"
+sample_input = "3 1\n7 9 4\n"
+sample_output = "2"
+root_cause = "The learner prints the position in the sorted list, which gives cooks with the same score different ranks."
+counterexample = "2 2\n0 0\n"
+reference = '''
+n, q = map(int, input().split())
+scores = list(map(int, input().split()))
+mine = scores[q - 1]
+print(1 + sum(score > mine for score in scores))
+'''
+brute = '''
+n, q = map(int, input().split())
+scores = list(map(int, input().split()))
+mine = scores[q - 1]
+rank = 1
+while scores and max(scores) != mine:
+    scores.remove(max(scores))
+    rank += 1
+print(rank)
+'''
+generator = '''
+def make(rng):
+    n = rng.randint(1, 7)
+    return f"{n} {rng.randint(1, n)}\n{' '.join(str(rng.randint(0, 6)) for _ in range(n))}\n"
+'''
+learner = '''
+n, q = map(int, input().split())
+s = list(map(int, input().split()))
+order = sorted(range(1, n + 1), key=lambda i: -s[i - 1])
+print(order.index(q) + 1)
+'''
+[markers]
+kind = ["equal scores", "same score", "identical scores", "tied"]
+concept = ["tie", "ties", "position versus rank", "stable sort"]
+fix = ["count the scores above", "count how many scores", "count the cooks", "s[i] > s[q - 1]", "first position of that score", "index of the score"]

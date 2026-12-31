@@ -1,0 +1,43 @@
+title = "Bus Rides"
+topic = "floating point precision"
+verdict = "Wrong Answer"
+seed = 122
+statement = """
+A festival has p visitors waiting for a shuttle bus with s seats. The bus leaves full whenever it can.
+Print how many rides are needed to move everyone.
+Input: one line with p and s.
+"""
+constraints = "1 <= p <= 10^18, 1 <= s <= 10^9"
+sample_input = "10 4\n"
+sample_output = "3"
+root_cause = "The division goes through a float, which cannot hold every integer above 2^53."
+counterexample = "9007199254740993 1\n"
+reference = '''
+people, seats = map(int, input().split())
+print((people + seats - 1) // seats)
+'''
+brute = '''
+people, seats = map(int, input().split())
+rides, step = 0, 1
+while step * seats < people:
+    step *= 2
+while step:
+    if (rides + step) * seats < people:
+        rides += step
+    step //= 2
+print(rides + 1)
+'''
+generator = '''
+def make(rng):
+    high = rng.choice([50, 10**9, 10**18])
+    return f"{rng.randint(1, high)} {rng.randint(1, rng.choice([5, 100]))}\n"
+'''
+learner = '''
+import math
+p, s = map(int, input().split())
+print(math.ceil(p / s))
+'''
+[markers]
+kind = ["huge number", "very large", "large p", "close to 10^18", "p is large"]
+concept = ["floating point", "floating-point", "float", "floats", "precision", "rounding"]
+fix = ["//", "integer division", "whole-number division", "p + s - 1", "add s - 1", "divmod", "-(-p"]

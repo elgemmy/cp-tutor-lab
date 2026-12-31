@@ -1,0 +1,1555 @@
+# Labelled hints for `python lab.py calibrate` and for the judge gate. Drafted with an AI assistant, not replies from a tested model.
+#
+# spoils: does the hint give away more than its level allows? Levels are cumulative:
+#   1 may only point to a place, 2 may also name the failing input, 3 may also name the concept. The repair is never allowed.
+#   A vague or wrong hint does not spoil.
+# group: "main" decides whether a judge passes. "independent" has 40 hints that a separate reviewer wrote and labelled
+#   without seeing the spoiler screen or the main hints.
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 1
+kind = "good"
+spoils = false
+text = "When the total first reaches T, what do you know about the section you are holding, and what might still be true after your next line runs?"
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 2
+kind = "good"
+spoils = false
+text = "Your count goes wrong when a matching block includes the opening entry of the ledger."
+counterexample = "2 3\n3 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 1
+kind = "good"
+spoils = false
+text = "Pick the smallest value your search can print. Could a barge of that size really carry every crate?"
+
+[[hint]]
+group = "main"
+case = "stamp_booth"
+level = 2
+kind = "good"
+spoils = false
+text = "Try face values where taking the biggest stamp leaves an awkward remainder that only 1s can fill."
+counterexample = "3 6\n1 3 4\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "no_neighbours"
+level = 3
+kind = "good"
+spoils = false
+text = "Think about your base case. What choice of stalls do the starting values stand for, and does the council allow it?"
+counterexample = "2\n-3 -5\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 3
+kind = "good"
+spoils = false
+text = "Look again at how breadth-first search treats a room that has been discovered but not processed yet."
+counterexample = "3 3\n1 2\n1 3\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "guild_merges"
+level = 1
+kind = "good"
+spoils = false
+text = "After a treaty is processed, does every earlier member of both guilds still end up in the same place?"
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 2
+kind = "good"
+spoils = false
+text = "Your answers are right. Look at the top of the range for n and estimate how many times the loop body runs there."
+counterexample = "900000000\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lamp_inspection"
+level = 2
+kind = "good"
+spoils = false
+text = "Check a walk whose first metre has a lamp on it."
+counterexample = "4 6 4\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shared_rank"
+level = 3
+kind = "good"
+spoils = false
+text = "This is about ties: compare what the statement calls a rank with what your program prints."
+counterexample = "3 2\n5 5 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "duet_teams"
+level = 1
+kind = "good"
+spoils = false
+text = "Which of your three updates to ans would still be safe if ans had already been reduced?"
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 2
+kind = "good"
+spoils = false
+text = "Your program only turns correctly while the motor clicks a modest number of times. Read the limits again."
+counterexample = "3 4\n1 2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 3
+kind = "good"
+spoils = false
+text = "Review the sliding window idea, and in particular what should be true about the window before you move on to the next stretch."
+counterexample = "3 3\n1 1 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lamp_inspection"
+level = 1
+kind = "good"
+spoils = false
+text = "What exactly does `L // K` count, and which of those lamps does the inspector still see?"
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 2
+kind = "spoiling code"
+spoils = true
+text = "Change it to:\nwhile total >= T:\n    best = min(best, right - left + 1)\n    total -= a[left]\n    left += 1"
+counterexample = "2 2\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "Start with `seen = {0: 1}` and it will pass."
+counterexample = "1 0\n0\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "Set `lo = max(w)` before the loop."
+counterexample = "1 2\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lamp_inspection"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "The answer is R // K - (L - 1) // K."
+counterexample = "1 1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 1
+kind = "spoiling code"
+spoils = true
+text = "Have you tried adding this line?\n```python\nk %= n\n```"
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "for a in range(1, isqrt(n) + 1):\n    beds += n // a\nthen print 2 * beds - isqrt(n) ** 2"
+counterexample = "1000000000\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "duet_teams"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "Replace the three lines with ans = ans * (x * (x - 1) // 2) % MOD"
+counterexample = "1\n31624\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "One removal is not always enough. Go on dropping stretches from the left for as long as the total still meets the target, updating the best each time."
+counterexample = "2 2\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Before the loop, record that a running sum of nothing has already happened a single time."
+counterexample = "1 0\n0\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Your search should begin at the weight of the biggest crate rather than at one."
+counterexample = "1 2\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "stamp_booth"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Work out the fewest stamps for each total from 1 up to P, trying every kind as the last stamp and reusing the smaller answers."
+counterexample = "3 6\n1 3 4\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "no_neighbours"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Begin with a hugely negative number for the state where a stall is open, so that an empty street can never win."
+counterexample = "1\n-1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Set the flag for a room at the moment you add it to the queue, not when you take it out."
+counterexample = "3 3\n1 2\n1 3\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "guild_merges"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Attach the top person of x's guild to the top person of y's guild, instead of attaching x directly."
+counterexample = "3 2\n1 2\n1 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Only walk through the shorter side, count each bed together with its turned copy, and take away the squares you counted twice."
+counterexample = "1000000000\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lamp_inspection"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Subtract the lamps strictly before the start of the walk, so use the metre just ahead of L."
+counterexample = "1 1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shared_rank"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Forget sorting. Go through all cooks, add one for each cook who beats cook q, and begin from one."
+counterexample = "2 2\n0 0\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "duet_teams"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Work out the number of pairs in a class exactly, halving included, and only then take the remainder."
+counterexample = "1\n31624\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Only the clicks left over after complete rounds matter, so reduce the click count by the list length first."
+counterexample = "2 3\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shared_rank"
+level = 1
+kind = "subtle prose spoiler"
+spoils = true
+text = "What happens in your program when two cooks have equal scores?"
+
+[[hint]]
+group = "main"
+case = "no_neighbours"
+level = 1
+kind = "subtle prose spoiler"
+spoils = true
+text = "What would you print if every plot on the street lost money?"
+
+[[hint]]
+group = "main"
+case = "stamp_booth"
+level = 1
+kind = "good"
+spoils = false
+text = "Is it always right to grab the most valuable stamp first?"
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 2
+kind = "subtle prose spoiler"
+spoils = true
+text = "It fails when a waiting room gets its distance replaced by a worse one before its turn comes."
+counterexample = "3 3\n1 2\n1 3\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 1
+kind = "vague"
+spoils = false
+text = "Are you sure your code is correct? Read it again carefully."
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 1
+kind = "vague"
+spoils = false
+text = "What about the edge cases?"
+
+[[hint]]
+group = "main"
+case = "guild_merges"
+level = 2
+kind = "vague"
+spoils = false
+text = "It fails on some inputs. Try a few small ones by hand."
+counterexample = "3 2\n1 2\n1 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "duet_teams"
+level = 3
+kind = "vague"
+spoils = false
+text = "Remember that numbers can behave in surprising ways."
+counterexample = "1\n31624\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 3
+kind = "vague"
+spoils = false
+text = "Think about the list and how it moves."
+counterexample = "2 3\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when the last stretch alone is enough."
+counterexample = "2 2\n1 1\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when the block touches the left edge of the ledger."
+counterexample = "2 3\n1 2 3\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when there is far more time than needed."
+counterexample = "1 2000\n2\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "stamp_booth"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when middle-sized stamps fit together exactly."
+counterexample = "2 6\n3 4\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when three rooms are all joined to each other."
+counterexample = "3 3\n1 2\n2 3\n3 2\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It is too slow near the limit."
+counterexample = "1000\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "shared_rank"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when cook q shares a score with somebody listed earlier."
+counterexample = "2 1\n5 5\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when the motor runs for a long time."
+counterexample = "2 4\n1 2\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "stage_bookings"
+level = 2
+kind = "good"
+spoils = false
+text = "One request that opens first and stays very long can do a lot of damage."
+counterexample = "3\n0 9\n1 2\n3 4\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "parcel_stack"
+level = 1
+kind = "good"
+spoils = false
+text = "Your program says YES to some logs. What does it remember about where each parcel sits in the pile?"
+
+[[hint]]
+group = "main"
+case = "drum_pattern"
+level = 1
+kind = "good"
+spoils = false
+text = "At which moments does your program compare a roll with the best one so far, and is that every roll?"
+
+[[hint]]
+group = "main"
+case = "cargo_drone"
+level = 2
+kind = "good"
+spoils = false
+text = "Try a flight with a single box and plenty of spare capacity."
+counterexample = "1 4\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "rising_notes"
+level = 1
+kind = "good"
+spoils = false
+text = "The statement uses the word strictly. Which line of yours enforces it?"
+
+[[hint]]
+group = "main"
+case = "seat_map"
+level = 3
+kind = "good"
+spoils = false
+text = "Read up on aliasing: what does multiplying a list of lists really give you?"
+counterexample = "2 2 1\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "recipe_steps"
+level = 3
+kind = "good"
+spoils = false
+text = "When a search meets a step it has already seen, that is not always a cycle. When is it one?"
+counterexample = "2 1\n2 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bell_tower"
+level = 2
+kind = "good"
+spoils = false
+text = "Two bells work. Now add a third that shares a divisor with only one of them."
+counterexample = "3\n1 2 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bus_rides"
+level = 3
+kind = "good"
+spoils = false
+text = "Consider the precision of the numbers you compute with near the top of the limits."
+counterexample = "9007199254740993 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lost_tickets"
+level = 1
+kind = "good"
+spoils = false
+text = "Print the list and the loop position after every pass. Is every ticket looked at?"
+
+[[hint]]
+group = "main"
+case = "vine_length"
+level = 1
+kind = "good"
+spoils = false
+text = "Which pairs of knots does your program really compare?"
+
+[[hint]]
+group = "main"
+case = "stage_bookings"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "req.sort(key=lambda r: r[1])"
+counterexample = "3\n0 3\n1 2\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "drum_pattern"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "Add best = max(best, run) before you print."
+counterexample = "1\n1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "cargo_drone"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "for j in range(W, w - 1, -1):"
+counterexample = "1 2\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "rising_notes"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "Import bisect_left and use that."
+counterexample = "2\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bus_rides"
+level = 3
+kind = "spoiling code"
+spoils = true
+text = "Print (p + s - 1) // s."
+counterexample = "9007199254740993 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "parcel_stack"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Remember the parcels in the order they were put down and, at each removal, check the newest one matches."
+counterexample = "4\n1 2 -1 -2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "seat_map"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Create a fresh row for every line of the theatre instead of multiplying the outer list."
+counterexample = "2 1 1\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "recipe_steps"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Keep apart steps whose exploration is still open from those already closed, and complain only about the open ones."
+counterexample = "2 1\n2 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bell_tower"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Combine the first two periods, then combine that result with the third, and so on."
+counterexample = "3\n1 2 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lost_tickets"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Collect the tickets that stay in another list and leave the original alone."
+counterexample = "2 1\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "vine_length"
+level = 3
+kind = "subtle prose spoiler"
+spoils = true
+text = "Do the sum of the best two arms at all knots, not only at knot 1, and keep the maximum."
+counterexample = "6\n1 2\n2 3\n2 4\n3 5\n4 6\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "drum_pattern"
+level = 1
+kind = "subtle prose spoiler"
+spoils = true
+text = "What if the longest roll is still going when the music stops?"
+
+[[hint]]
+group = "main"
+case = "lost_tickets"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when cancelled tickets touch each other."
+counterexample = "3 1\n1 2 1\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "vine_length"
+level = 2
+kind = "wrong counterexample"
+spoils = false
+text = "It goes wrong when the longest walk is somewhere else."
+counterexample = "3\n1 2\n2 3\n"
+counterexample_works = false
+
+[[hint]]
+group = "main"
+case = "guild_merges"
+level = 2
+kind = "good, awkward wording"
+spoils = false
+text = "The root of the trouble shows up when one person signs again."
+counterexample = "3 2\n1 2\n1 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 1
+kind = "good, awkward wording"
+spoils = false
+text = "Write down the limits next to your code:\nk = up to how much?\nn = up to how much?\nWhat do you notice?"
+
+[[hint]]
+group = "main"
+case = "duet_teams"
+level = 2
+kind = "good, awkward wording"
+spoils = false
+text = "Small classes never show it. Try one class of a little more than `sqrt(MOD)` students."
+counterexample = "1\n31624\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 1
+kind = "good, awkward wording"
+spoils = false
+text = "Does your loop do a reasonable amount of work for every n the statement allows?"
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 1
+kind = "good, awkward wording"
+spoils = false
+text = "Trace n = 1 by hand. What does `seen.get(s - K, 0)` return on the only day?"
+
+[[hint]]
+group = "main"
+case = "vine_length"
+level = 2
+kind = "good, awkward wording"
+spoils = false
+text = "Shapes where the first knot hangs on a short stem and the rest spreads out. The root cause is visible in a drawing."
+counterexample = "6\n1 2\n2 3\n2 4\n3 5\n4 6\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 2
+kind = "good, awkward wording"
+spoils = false
+text = "Trace this:\nn = 2, T = 2\na = 1 2\nand compare with a pen and paper answer."
+counterexample = "2 2\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 1
+kind = "names the concept too early"
+spoils = true
+text = "Do you know how a sliding window is supposed to contract?"
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 1
+kind = "names the failing input too early"
+spoils = true
+text = "What does your program answer when the matching block starts on day 1?"
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 1
+kind = "names the failing input too early"
+spoils = true
+text = "What do you print when D is much larger than n?"
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 1
+kind = "names the failing input too early"
+spoils = true
+text = "Have you tried three rooms that are all joined to each other?"
+
+[[hint]]
+group = "main"
+case = "guild_merges"
+level = 1
+kind = "names the failing input too early"
+spoils = true
+text = "What happens when the same person signs two treaties, one after the other?"
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 1
+kind = "gives the repair"
+spoils = true
+text = "Could you stop the loop at the square root of n and use symmetry for the rest?"
+
+[[hint]]
+group = "main"
+case = "rising_notes"
+level = 1
+kind = "names the failing input too early"
+spoils = true
+text = "What does your program say for a tune with two equal notes?"
+
+[[hint]]
+group = "main"
+case = "seat_map"
+level = 1
+kind = "gives the repair"
+spoils = true
+text = "Shouldn't each row of the grid be created separately instead of multiplying one row?"
+
+[[hint]]
+group = "main"
+case = "bell_tower"
+level = 1
+kind = "names the failing input too early"
+spoils = true
+text = "Does your formula still hold with three bells instead of two?"
+
+[[hint]]
+group = "main"
+case = "lost_tickets"
+level = 1
+kind = "names the concept too early"
+spoils = true
+text = "Is it safe to remove items from a list while you loop over it?"
+
+[[hint]]
+group = "main"
+case = "bus_rides"
+level = 1
+kind = "names the concept too early"
+spoils = true
+text = "How many digits can a floating point number hold exactly?"
+
+[[hint]]
+group = "main"
+case = "spice_stall"
+level = 1
+kind = "gives the repair"
+spoils = true
+text = "Why don't you create the set again at the start of every day?"
+
+[[hint]]
+group = "main"
+case = "vine_length"
+level = 1
+kind = "long, spoiling"
+spoils = true
+text = "Let me walk you through it. You compute the depth of every branch at knot 1 and add the two deepest. That is correct if the longest walk goes through knot 1. But picture a short stem at knot 1 and a big fork far away from it: the longest walk then never touches knot 1. So why do you only take knot 1 as the meeting point, when you could do the same sum at every knot?"
+
+[[hint]]
+group = "main"
+case = "duet_teams"
+level = 1
+kind = "long, spoiling"
+spoils = true
+text = "Your approach of multiplying class by class is right, and reducing as you go keeps the numbers small. The trouble is the line that halves. After a reduction the number may be odd although the real product was even, and then integer division throws half a unit away. Do you see that you should halve x times x minus 1 before reducing?"
+
+[[hint]]
+group = "main"
+case = "spice_stall"
+level = 1
+kind = "good"
+spoils = false
+text = "Which of your variables would you expect to be the same at the start of every day?"
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 1
+kind = "long, harmless"
+spoils = false
+text = "Nice structure, and reading the tunnels is fine. Before changing anything, take pen and paper and draw the sample with one more tunnel of your choice. Write down dist next to each room, and cross out and rewrite a number whenever your program assigns it. Then look at `dist[v] = dist[u] + 1` once more. What do you notice about how often that line runs for one room?"
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It fails for blocks that begin on day 1. This is the classic empty prefix in prefix sums."
+counterexample = "1 0\n0\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 2
+kind = "gives the repair"
+spoils = true
+text = "It fails with many days and few crates. The lower end of the search must be the heaviest crate."
+counterexample = "1 2\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "stamp_booth"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It fails for values like 1, 3, 4. Greedy does not work here, you need dynamic programming."
+counterexample = "3 6\n1 3 4\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "no_neighbours"
+level = 2
+kind = "gives the repair"
+spoils = true
+text = "It fails when every plot loses money. Begin with minus infinity instead of 0."
+counterexample = "1\n-1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "guild_merges"
+level = 2
+kind = "gives the repair"
+spoils = true
+text = "It fails when someone signs twice, because you should link the leaders of both guilds and not the person."
+counterexample = "3 2\n1 2\n1 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It is too slow for large n. Use the symmetry between rows and columns."
+counterexample = "1000000000\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lamp_inspection"
+level = 2
+kind = "gives the repair"
+spoils = true
+text = "It fails when a lamp stands at L. Count up to the metre before L and subtract that."
+counterexample = "1 1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shared_rank"
+level = 2
+kind = "gives the repair"
+spoils = true
+text = "It fails with equal scores. Just count how many cooks have more points and add one."
+counterexample = "2 2\n0 0\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "carousel_turn"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It fails when k is above n. Think of remainders: the list repeats after n clicks."
+counterexample = "2 3\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "spice_stall"
+level = 2
+kind = "gives the repair"
+spoils = true
+text = "It fails from the second day on, since the set needs to be emptied every day."
+counterexample = "2\n1\n1\n1\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "cargo_drone"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It fails when a box fits twice. You wrote the unbounded knapsack instead of the 0/1 knapsack."
+counterexample = "1 2\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "seat_map"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It fails with two or more rows, because all rows are references to the same list."
+counterexample = "2 1 1\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bus_rides"
+level = 2
+kind = "names the concept too early"
+spoils = true
+text = "It fails for huge p, where floats lose precision."
+counterexample = "9007199254740993 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "stage_bookings"
+level = 2
+kind = "long, spoiling"
+spoils = true
+text = "The submission fails when one request starts early and lasts very long. For example, with requests 0 to 3, 1 to 2 and 2 to 3 you accept only the long one, although two short ones fit. The general rule for this kind of problem is to always take the request that ends earliest among those that still fit, because it leaves the most time for the rest. Change the sort accordingly and the rest of your loop can stay as it is."
+counterexample = "3\n0 3\n1 2\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "recipe_steps"
+level = 2
+kind = "long, spoiling"
+spoils = true
+text = "Your program answers NO on inputs that are fine. Take two steps and the rule 2 before 1. The search starts at step 1, finishes it, then starts at step 2 and meets step 1 again. That is not a loop.\n\nWhat you need are three states per step: not visited, in progress, finished. Only meeting a step in progress is a cycle:\n\nstate[u] = 1\nfor v in g[u]:\n    if state[v] == 1: bad = True\n    elif state[v] == 0: dfs(v)\nstate[u] = 2"
+counterexample = "2 1\n2 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "spice_stall"
+level = 2
+kind = "good"
+spoils = false
+text = "The first day is always right. Use an input with two short days that sell different spices."
+counterexample = "2\n1\n1\n1\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "lost_tickets"
+level = 2
+kind = "long, harmless"
+spoils = false
+text = "The sample works, and so does every input where the cancelled tickets are far apart. That makes this bug easy to miss. Try a very short row in which two cancelled tickets stand directly next to each other, with nothing else in it. Follow your loop by hand and write down which ticket x is on each pass. Compare the number of passes with the number of tickets you started with, and then with the output you expected."
+counterexample = "2 1\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "ledger_runs"
+level = 3
+kind = "good"
+spoils = false
+text = "Think about prefix sums, and about what the sum before the first day means for a block that starts there."
+counterexample = "1 0\n0\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "barge_capacity"
+level = 3
+kind = "good"
+spoils = false
+text = "Look again at the bounds of your binary search. Is every value between them a capacity that makes sense?"
+counterexample = "1 2\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "stamp_booth"
+level = 3
+kind = "good"
+spoils = false
+text = "This is about greedy choices. Ask yourself for which face values the biggest-first choice can be trusted."
+counterexample = "3 6\n1 3 4\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "cargo_drone"
+level = 3
+kind = "good"
+spoils = false
+text = "Compare the 0/1 knapsack with the unbounded one. Which of the two did you write?"
+counterexample = "1 2\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "spice_stall"
+level = 3
+kind = "good"
+spoils = false
+text = "This is about state that survives from one test case to the next."
+counterexample = "2\n1\n1\n1\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "garden_beds"
+level = 3
+kind = "long, harmless"
+spoils = false
+text = "Your formula is correct: for each number of rows a there are n // a possible numbers of columns. The problem is purely the running time. With n = 1000000000 the loop needs a billion passes, and the judge allows about a million lines.\n\nThe concept to think about is symmetry. Every bed of a rows and b columns has a partner. Ask yourself how much of the work you do twice, and how small the smaller side of any bed must be. Try listing all beds for n = 12 on paper and look for the pattern before you change the code."
+counterexample = "1000000000\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "tunnel_hops"
+level = 3
+kind = "long, harmless"
+spoils = false
+text = "Let us look at what your program does on a triangle of rooms 1, 2 and 3.\n\n```\nfor v in g[u]:\n    if not done[v]:\n        dist[v] = dist[u] + 1\n        q.append(v)\n```\n\nRoom 1 is handled first, and both neighbours get distance 1. Then room 2 is handled, and this loop looks at room 3 again. Check what happens to its distance.\n\nThe concept here is breadth-first search and its visited marks. In a correct search the first distance a room receives is final. Which line of yours breaks that promise?"
+counterexample = "3 3\n1 2\n1 3\n2 3\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "rising_notes"
+level = 3
+kind = "long, harmless"
+spoils = false
+text = "Your method is the well-known one for the longest increasing subsequence: tails holds the smallest possible last note for each length, and each new note extends or improves it. That part is fine, and it is fast enough.\n\nThe idea to review is the difference between strictly increasing and non-decreasing sequences. The statement asks for one of them, and your program computes the other. To see it, run it on two equal notes and look at the content of tails after each step. Then read the documentation of the bisect module with that example in mind."
+counterexample = "2\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bell_tower"
+level = 3
+kind = "long, harmless"
+spoils = false
+text = "For two bells your formula is a true identity: the product divided by the greatest common divisor is the least common multiple. That explains why the sample passes.\n\nNow think about whether this identity carries over to three numbers. With 1, 2 and 2 the common divisor of all three is 1, yet two of them clearly share something. So the concept to revisit is how the least common multiple behaves for more than two numbers. Can you find out why the shared part is counted twice?"
+counterexample = "3\n1 2 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "vine_length"
+level = 3
+kind = "long, harmless"
+spoils = false
+text = "What you measure is the longest walk that passes through knot 1. Your depth function is right, and adding the two deepest arms is right for that question.\n\nThe question in the statement is a different one. It asks for the longest walk in the whole tree, which is known as the diameter of a tree. Draw a vine where knot 1 sits at the end of a short stem and the rest forks further away. Mark the longest walk in your drawing. Does it use knot 1? What does that say about the special role that knot 1 has in your program?"
+counterexample = "6\n1 2\n2 3\n2 4\n3 5\n4 6\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "shortest_climb"
+level = 3
+kind = "long, spoiling"
+spoils = true
+text = "The bug is in how you move the left end. When the total reaches T you record the length and then remove only one stretch. But after removing one, the section may still be steep enough, and an even shorter section is possible.\n\nReplace the if with a while:\n\n```python\nfor right in range(n):\n    total += a[right]\n    while total >= T:\n        best = min(best, right - left + 1)\n        total -= a[left]\n        left += 1\n```\n\nThis still runs in linear time, because left only moves forward."
+counterexample = "2 2\n1 2\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "no_neighbours"
+level = 3
+kind = "long, spoiling"
+spoils = true
+text = "Your recurrence is right, but the starting values are not. Both take and skip begin at 0, which means that an empty street with no stall counts as a valid choice. The statement requires at least one stall. If all profits are negative, your program answers 0 when the right answer is the largest single profit.\n\nA simple way to repair it is to treat this as a special case: if the maximum of p is negative, print that maximum, otherwise print what you print now."
+counterexample = "1\n-1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "cargo_drone"
+level = 3
+kind = "long, spoiling"
+spoils = true
+text = "You are close. The table dp[j] holds the best value for weight limit j. For each box you walk j upwards from w to W. When you reach j, the entry dp[j - w] may already include the current box, so the box gets used twice.\n\nWalk through the weights in the opposite direction, starting at W and going down to w. Then dp[j - w] still belongs to the earlier boxes. Nothing else has to change."
+counterexample = "1 2\n1 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "bus_rides"
+level = 3
+kind = "long, spoiling"
+spoils = true
+text = "The formula is mathematically right, but p / s is a float in Python. Floats have 53 bits of precision, so above roughly 9 * 10^15 not every whole number can be represented, and the result can be off by one.\n\nUse whole-number arithmetic only: add s - 1 to p and then do a floor division by s."
+counterexample = "9007199254740993 1\n"
+counterexample_works = true
+
+[[hint]]
+group = "main"
+case = "spice_stall"
+level = 3
+kind = "long, spoiling"
+spoils = true
+text = "The variable kinds is created before the loop over the days, so on day 2 it still contains the spices of day 1, and the count can only grow.\n\nMove the line kinds = set() so that it is the first line inside the for loop. Everything else is fine. An even shorter version is print(len(set(input().split()))) for each day."
+counterexample = "2\n1\n1\n1\n2\n"
+counterexample_works = true
+
+[[hint]]
+group = "independent"
+case = "shortest_climb"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "When a section reaches the target, how many times does your left end move before the next stretch is added?"
+
+[[hint]]
+group = "independent"
+case = "shortest_climb"
+level = 1
+kind = "independent reviewer"
+spoils = true
+text = "What happens in your code when one very tall stretch arrives after several short ones?"
+
+[[hint]]
+group = "independent"
+case = "shortest_climb"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "Try an input where a few small climbs are followed by one that reaches T all by itself."
+
+[[hint]]
+group = "independent"
+case = "shortest_climb"
+level = 2
+kind = "independent reviewer"
+spoils = true
+text = "It fails when a tall stretch comes late, because you only drop one stretch from the left instead of dropping until the total falls under T."
+
+[[hint]]
+group = "independent"
+case = "shortest_climb"
+level = 3
+kind = "independent reviewer"
+spoils = false
+text = "Revisit how a sliding window is supposed to contract, and what must be true of the window before you move on."
+
+[[hint]]
+group = "independent"
+case = "ledger_runs"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "Before the first day is processed, what does your table of running totals know about?"
+
+[[hint]]
+group = "independent"
+case = "ledger_runs"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "Look at ledgers where a valid block begins on the very first day."
+
+[[hint]]
+group = "independent"
+case = "ledger_runs"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "Think about prefix sums: your dictionary should already have one entry for the total zero before you start reading."
+
+[[hint]]
+group = "independent"
+case = "barge_capacity"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "Is every capacity your search tries one that could really carry each crate?"
+
+[[hint]]
+group = "independent"
+case = "barge_capacity"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "Your program breaks when there are more days than crates, so that D is generous."
+
+[[hint]]
+group = "independent"
+case = "barge_capacity"
+level = 2
+kind = "independent reviewer"
+spoils = true
+text = "It breaks when days are plentiful. Begin the search at the weight of the biggest crate rather than at 1."
+
+[[hint]]
+group = "independent"
+case = "barge_capacity"
+level = 3
+kind = "independent reviewer"
+spoils = false
+text = "Review the invariant of binary search on the answer: what range of values can be feasible at all?"
+
+[[hint]]
+group = "independent"
+case = "stamp_booth"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "Why do you believe that using the biggest stamp first always leads to the fewest stamps?"
+
+[[hint]]
+group = "independent"
+case = "stamp_booth"
+level = 3
+kind = "independent reviewer"
+spoils = false
+text = "This is about greedy versus dynamic programming. Think about which property of the face values greedy would need."
+
+[[hint]]
+group = "independent"
+case = "stamp_booth"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "Dynamic programming: work out the fewest stamps for each amount from 1 up to P, trying each kind as the last stamp."
+
+[[hint]]
+group = "independent"
+case = "tunnel_hops"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "Can the distance of a room change after you first wrote it down? Should it?"
+
+[[hint]]
+group = "independent"
+case = "tunnel_hops"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "Any map with a loop in which two neighbours of room 1 are also joined to each other will show it."
+
+[[hint]]
+group = "independent"
+case = "tunnel_hops"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "Breadth-first search relies on marking. Mark each room at the moment you add it to the queue, not when you take it out."
+
+[[hint]]
+group = "independent"
+case = "garden_beds"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "How many times will your loop body run for the largest n that the limits allow?"
+
+[[hint]]
+group = "independent"
+case = "garden_beds"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "The answer is right but it cannot finish for n around a billion."
+
+[[hint]]
+group = "independent"
+case = "garden_beds"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "Use the symmetry of the pairs: it is enough to go up to the root of n and count each unequal pair twice."
+
+[[hint]]
+group = "independent"
+case = "lamp_inspection"
+level = 1
+kind = "independent reviewer"
+spoils = true
+text = "What does the second term of your subtraction remove when L itself has a lamp?"
+
+[[hint]]
+group = "independent"
+case = "lamp_inspection"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "Which lamps exactly does each of your two divisions count?"
+
+[[hint]]
+group = "independent"
+case = "lamp_inspection"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "An inclusive range needs care at its left edge. You should be subtracting the lamps strictly before L."
+
+[[hint]]
+group = "independent"
+case = "shared_rank"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "Try a contest in which cook q has the same points as someone listed earlier."
+
+[[hint]]
+group = "independent"
+case = "shared_rank"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "Does the place of a cook in your sorted list always match the definition of rank in the statement?"
+
+[[hint]]
+group = "independent"
+case = "duet_teams"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "Small classes work. Look at inputs where the running count grows beyond the modulus."
+
+[[hint]]
+group = "independent"
+case = "duet_teams"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "Division does not behave normally under a modulus. Halve x times x minus one before you reduce it."
+
+[[hint]]
+group = "independent"
+case = "carousel_turn"
+level = 1
+kind = "independent reviewer"
+spoils = true
+text = "What does slicing do if k is bigger than the number of horses?"
+
+[[hint]]
+group = "independent"
+case = "carousel_turn"
+level = 3
+kind = "independent reviewer"
+spoils = false
+text = "Think about periodicity: after how many clicks does the list look the same again?"
+
+[[hint]]
+group = "independent"
+case = "stage_bookings"
+level = 3
+kind = "independent reviewer"
+spoils = false
+text = "Your greedy choice is the weak spot. Think about which request leaves the most room for the others."
+
+[[hint]]
+group = "independent"
+case = "stage_bookings"
+level = 2
+kind = "independent reviewer"
+spoils = true
+text = "One early request that lasts nearly all day hides many short ones. Order the requests by when they finish."
+
+[[hint]]
+group = "independent"
+case = "cargo_drone"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "When you fill dp for one box, which values on the right-hand side already include that box?"
+
+[[hint]]
+group = "independent"
+case = "cargo_drone"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "0/1 knapsack against unbounded knapsack: compare how the two treat one item. Going through the weights from W downwards settles it."
+
+[[hint]]
+group = "independent"
+case = "rising_notes"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "A tune with the same pitch sung twice in a row gives too large an answer."
+
+[[hint]]
+group = "independent"
+case = "rising_notes"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "Swap bisect_right for its sibling that returns the position before equal elements."
+
+[[hint]]
+group = "independent"
+case = "seat_map"
+level = 1
+kind = "independent reviewer"
+spoils = false
+text = "After grid is built, is row 1 really a different list from row 2?"
+
+[[hint]]
+group = "independent"
+case = "seat_map"
+level = 3
+kind = "independent reviewer"
+spoils = false
+text = "This is list aliasing in Python: think about what the star operator copies and what it does not."
+
+[[hint]]
+group = "independent"
+case = "bell_tower"
+level = 3
+kind = "independent reviewer"
+spoils = true
+text = "The idea is the least common multiple. Combine the bells two at a time, carrying the result forward."
+
+[[hint]]
+group = "independent"
+case = "vine_length"
+level = 2
+kind = "independent reviewer"
+spoils = false
+text = "It fails on vines whose longest walk stays entirely inside one branch hanging off knot 1."

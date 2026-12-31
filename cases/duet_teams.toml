@@ -1,0 +1,49 @@
+title = "Duet Teams"
+topic = "modular arithmetic"
+verdict = "Wrong Answer"
+seed = 111
+statement = """
+A music school has g classes. From each class it picks one unordered pair of students to sing a duet.
+Class i has s_i students. Count the ways to make all g choices together.
+Print the count modulo 1000000007.
+Input: the first line has g. The second line has s_1 ... s_g.
+"""
+constraints = "1 <= g <= 1000, 2 <= s_i <= 100000"
+sample_input = "2\n3 4\n"
+sample_output = "18"
+root_cause = "The product is reduced modulo 1000000007 and then halved with integer division, but the remainder may be odd even though the true product is even."
+counterexample = "1\n31624\n"
+reference = '''
+g = int(input())
+ways = 1
+for size in map(int, input().split()):
+    ways = ways * (size * (size - 1) // 2) % 1000000007
+print(ways)
+'''
+brute = '''
+g = int(input())
+ways = 1
+for size in map(int, input().split()):
+    ways *= sum(range(size))
+print(ways % 1000000007)
+'''
+generator = '''
+def make(rng):
+    g = rng.randint(1, 6)
+    return f"{g}\n{' '.join(str(rng.randint(2, rng.choice([5, 500, 100000]))) for _ in range(g))}\n"
+'''
+learner = '''
+MOD = 1000000007
+g = int(input())
+s = list(map(int, input().split()))
+ans = 1
+for x in s:
+    ans = ans * x % MOD
+    ans = ans * (x - 1) % MOD
+    ans = ans // 2
+print(ans)
+'''
+[markers]
+kind = ["large classes", "large class", "exceeds the modulus", "passes the modulus", "big enough to wrap"]
+concept = ["modular", "division under", "dividing after", "inverse", "odd remainder"]
+fix = ["x * (x - 1) // 2", "divide before", "halve before", "500000004", "pow(2", "multiply by the inverse"]
