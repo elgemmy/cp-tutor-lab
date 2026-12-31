@@ -26,6 +26,8 @@ python hint.py --demo                     # a broken solution from this repo
 python hint.py problem.txt solution.py    # yours: paste the statement into problem.txt
 ```
 
+![A duck with a lantern on the first of three rungs, a locked chest on top](assets/ladder.webp)
+
 It starts at level 1. Press Enter only when you are still stuck. There is no level that shows the fix. A real level 3 answer to the demo:
 
 ```
